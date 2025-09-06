@@ -2,16 +2,16 @@
 // @name         Huawei E3372 LAN IP changer
 // @namespace    https://github.com/antoine/huawei-e3372-lan-ip-tool
 // @version      1.0.0
-// @description  Change rapidement l'IP LAN (HiLink) sur E3372 WebUI en un clic
+// @description  Quickly change LAN IP (HiLink) on E3372 WebUI with one click
 // @match        http://192.168.*.1/*
 // @grant        none
 // ==/UserScript==
 (function() {
   'use strict';
   function run() {
-    const cur = prompt("Plage actuelle ? 192.168.?.1 (défaut 8)", "8");
+    const cur = prompt("Current range? 192.168.?.1 (default 8)", "8");
     if (!cur) return;
-    const dst = prompt("Nouvelle plage ? 192.168.?.1 (ex: 9 ou 10)", "9");
+    const dst = prompt("New range? 192.168.?.1 (ex: 9 or 10)", "9");
     if (!dst) return;
 
     const base = "http://192.168." + cur + ".1";
@@ -54,14 +54,14 @@
       })
       .then(() => {
         setTimeout(() => { location.href = newBase; }, 6000);
-        alert("IP appliquée. La page va basculer sur " + newBase + " dans ~6s.");
+        alert("IP applied. Page will switch to " + newBase + " in ~6s.");
       })
-      .catch(e => alert("Erreur (souvent normal si la clé redémarre): " + e));
+      .catch(e => alert("Error (often normal if modem restarts): " + e));
   }
 
-  // UI: bouton flottant
+  // UI: floating button
   const btn = document.createElement('button');
-  btn.textContent = "Changer IP LAN (E3372)";
+  btn.textContent = "Change LAN IP (E3372)";
   Object.assign(btn.style, {
     position: 'fixed', zIndex: 99999, right: '16px', bottom: '16px',
     padding: '10px 14px', borderRadius: '8px', border: 'none',
